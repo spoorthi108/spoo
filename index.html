@@ -3,118 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Task Interface</title>
+    <title>Aesthetic Employee Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <style>
-        /* --- CSS STYLES --- */
+        /* --- AESTHETIC CSS STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #f4f7f6; 
-            color: #333;
-            margin: 0; 
-            padding: 40px 20px; 
+            font-family: 'Poppins', sans-serif; 
+            /* Soft pastel gradient background */
+            background: linear-gradient(135deg, #E3FDF5 0%, #FFE6FA 100%);
+            color: #2d3748;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
+            align-items: center;
+            padding: 20px; 
         }
         
+        /* Glassmorphism Container */
         .container { 
             width: 100%;
-            max-width: 600px; 
-            background: #ffffff; 
-            padding: 30px; 
-            border-radius: 12px; 
-            box-shadow: 0 8px 16px rgba(0,0,0,0.05); 
+            max-width: 650px; 
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05); 
         }
 
         h1 { 
-            color: #1a1a1a; 
-            margin-top: 0;
-            border-bottom: 2px solid #eef0f2;
-            padding-bottom: 10px;
+            color: #1a202c; 
+            font-weight: 600;
+            font-size: 2em;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
         }
 
         #greeting { 
-            color: #666; 
-            font-size: 1.1em;
-            margin-bottom: 25px; 
+            color: #4a5568; 
+            font-size: 1em;
+            font-weight: 300;
+            margin-bottom: 35px; 
         }
 
         .task-list { 
             list-style: none; 
-            padding: 0; 
-            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
         .task-item { 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            padding: 15px; 
-            background: #fafafa;
-            border: 1px solid #eef0f2;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            transition: transform 0.2s ease;
+            padding: 20px; 
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
         }
 
         .task-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255, 255, 255, 1);
         }
 
         .task-info { 
             flex-grow: 1; 
-            padding-right: 15px;
+            padding-right: 20px;
         }
 
         .task-title { 
-            font-weight: 600; 
-            color: #0056b3; 
+            font-weight: 500; 
+            color: #2d3748; 
             font-size: 1.1em;
+            margin-bottom: 4px;
+            transition: color 0.3s ease;
         }
 
         .task-desc { 
             font-size: 0.9em; 
-            color: #555; 
-            margin-top: 5px; 
-            line-height: 1.4;
+            color: #718096; 
+            font-weight: 300;
+            line-height: 1.5;
         }
 
+        /* Aesthetic Buttons */
         .btn-done { 
-            background: #10b981; 
+            background: #1a202c; 
             color: white; 
             border: none; 
-            padding: 10px 15px; 
-            border-radius: 6px; 
-            font-weight: bold;
+            padding: 12px 20px; 
+            border-radius: 50px; /* Pill shape */
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.9em;
             cursor: pointer; 
-            transition: background 0.3s; 
-            min-width: 100px;
+            transition: all 0.3s ease; 
+            min-width: 110px;
+            box-shadow: 0 4px 10px rgba(26, 32, 44, 0.2);
         }
 
         .btn-done:hover { 
-            background: #059669; 
+            background: #2d3748; 
+            transform: scale(1.05);
         }
 
         .btn-undo {
-            background: #f59e0b;
+            background: #fff;
+            color: #1a202c;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
         }
 
         .btn-undo:hover {
-            background: #d97706;
+            background: #f7fafc;
+            border-color: #cbd5e0;
         }
 
-        /* State for when a task is checked off */
-        .completed .task-title, 
+        /* Completed State Aesthetics */
+        .completed {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        .completed .task-title { 
+            text-decoration: line-through; 
+            color: #a0aec0;
+        }
+
         .completed .task-desc { 
             text-decoration: line-through; 
-            opacity: 0.5; 
+            opacity: 0.6; 
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Your Dashboard</h1>
+        <h1>Overview</h1>
         <p id="greeting"></p>
         
         <ul class="task-list" id="taskList">
@@ -124,44 +161,35 @@
     <script>
         // --- JAVASCRIPT LOGIC --- //
 
-        // 1. Define the data (What the employee needs to do)
         const tasks = [
             { id: 1, title: "Review Code PR #42", desc: "Check the new authentication flow updates on the staging branch.", completed: false },
             { id: 2, title: "Update Documentation", desc: "Add the new API endpoints to the main engineering wiki.", completed: false },
             { id: 3, title: "Daily Standup", desc: "Attend the 10:00 AM sync meeting with the product team.", completed: false }
         ];
 
-        // 2. Initialize the application
         function init() {
-            // Set a dynamic greeting
             const greetingEl = document.getElementById('greeting');
             const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-            greetingEl.innerHTML = `<strong>Happy ${today}!</strong> Here is your task list for today:`;
+            greetingEl.innerHTML = `Happy ${today} ✨ Here is what's on your plate.`;
             
-            // Render the tasks to the screen
             renderTasks();
         }
 
-        // 3. Render the tasks into the HTML
         function renderTasks() {
             const taskList = document.getElementById('taskList');
-            taskList.innerHTML = ''; // Clear current list
+            taskList.innerHTML = ''; 
 
             tasks.forEach(task => {
-                // Create a new list item for each task
                 const li = document.createElement('li');
                 li.className = 'task-item';
                 
-                // Add completion styling if the task is done
                 if (task.completed) {
                     li.classList.add('completed');
                 }
 
-                // Determine button text and class based on status
-                const buttonText = task.completed ? 'Undo' : 'Mark Done';
+                const buttonText = task.completed ? 'Undo' : 'Complete';
                 const buttonClass = task.completed ? 'btn-done btn-undo' : 'btn-done';
 
-                // Build the HTML structure for the task
                 li.innerHTML = `
                     <div class="task-info">
                         <div class="task-title">${task.title}</div>
@@ -172,21 +200,18 @@
                     </button>
                 `;
                 
-                // Add to the page
                 taskList.appendChild(li);
             });
         }
 
-        // 4. Handle button clicks to mark done/undone
         function toggleTask(id) {
             const taskIndex = tasks.findIndex(t => t.id === id);
             if (taskIndex !== -1) {
                 tasks[taskIndex].completed = !tasks[taskIndex].completed;
-                renderTasks(); // Re-draw the UI with the new data
+                renderTasks(); 
             }
         }
 
-        // Start the app when the window loads
         window.onload = init;
     </script>
 </body>
