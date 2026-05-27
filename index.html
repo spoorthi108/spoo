@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Task Interface</title>
+    <style>
+        /* --- CSS STYLES --- */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f6; 
+            color: #333;
+            margin: 0; 
+            padding: 40px 20px; 
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container { 
+            width: 100%;
+            max-width: 600px; 
+            background: #ffffff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05); 
+        }
+
+        h1 { 
+            color: #1a1a1a; 
+            margin-top: 0;
+            border-bottom: 2px solid #eef0f2;
+            padding-bottom: 10px;
+        }
+
+        #greeting { 
+            color: #666; 
+            font-size: 1.1em;
+            margin-bottom: 25px; 
+        }
+
+        .task-list { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0;
+        }
+
+        .task-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px; 
+            background: #fafafa;
+            border: 1px solid #eef0f2;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .task-info { 
+            flex-grow: 1; 
+            padding-right: 15px;
+        }
+
+        .task-title { 
+            font-weight: 600; 
+            color: #0056b3; 
+            font-size: 1.1em;
+        }
+
+        .task-desc { 
+            font-size: 0.9em; 
+            color: #555; 
+            margin-top: 5px; 
+            line-height: 1.4;
+        }
+
+        .btn-done { 
+            background: #10b981; 
+            color: white; 
+            border: none; 
+            padding: 10px 15px; 
+            border-radius: 6px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background 0.3s; 
+            min-width: 100px;
+        }
+
+        .btn-done:hover { 
+            background: #059669; 
+        }
+
+        .btn-undo {
+            background: #f59e0b;
+        }
+
+        .btn-undo:hover {
+            background: #d97706;
+        }
+
+        /* State for when a task is checked off */
+        .completed .task-title, 
+        .completed .task-desc { 
+            text-decoration: line-through; 
+            opacity: 0.5; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Your Dashboard</h1>
+        <p id="greeting"></p>
+        
+        <ul class="task-list" id="taskList">
+            </ul>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC --- //
+
+        // 1. Define the data (What the employee needs to do)
+        const tasks = [
+            { id: 1, title: "Review Code PR #42", desc: "Check the new authentication flow updates on the staging branch.", completed: false },
+            { id: 2, title: "Update Documentation", desc: "Add the new API endpoints to the main engineering wiki.", completed: false },
+            { id: 3, title: "Daily Standup", desc: "Attend the 10:00 AM sync meeting with the product team.", completed: false }
+        ];
+
+        // 2. Initialize the application
+        function init() {
+            // Set a dynamic greeting
+            const greetingEl = document.getElementById('greeting');
+            const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+            greetingEl.innerHTML = `<strong>Happy ${today}!</strong> Here is your task list for today:`;
+            
+            // Render the tasks to the screen
+            renderTasks();
+        }
+
+        // 3. Render the tasks into the HTML
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = ''; // Clear current list
+
+            tasks.forEach(task => {
+                // Create a new list item for each task
+                const li = document.createElement('li');
+                li.className = 'task-item';
+                
+                // Add completion styling if the task is done
+                if (task.completed) {
+                    li.classList.add('completed');
+                }
+
+                // Determine button text and class based on status
+                const buttonText = task.completed ? 'Undo' : 'Mark Done';
+                const buttonClass = task.completed ? 'btn-done btn-undo' : 'btn-done';
+
+                // Build the HTML structure for the task
+                li.innerHTML = `
+                    <div class="task-info">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-desc">${task.desc}</div>
+                    </div>
+                    <button class="${buttonClass}" onclick="toggleTask(${task.id})">
+                        ${buttonText}
+                    </button>
+                `;
+                
+                // Add to the page
+                taskList.appendChild(li);
+            });
+        }
+
+        // 4. Handle button clicks to mark done/undone
+        function toggleTask(id) {
+            const taskIndex = tasks.findIndex(t => t.id === id);
+            if (taskIndex !== -1) {
+                tasks[taskIndex].completed = !tasks[taskIndex].completed;
+                renderTasks(); // Re-draw the UI with the new data
+            }
+        }
+
+        // Start the app when the window loads
+        window.onload = init;
+    </script>
+</body>
+</html>
